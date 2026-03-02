@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TechFuture Visualizer</title>
+</head>
+<body>
+
+    <h1>TechFuture Visualizer</h1>
+
+    <form method="POST">
+        <label>Selecciona una tecnología:</label>
+        <select name="tecnologia">
+            {% for tech in tecnologias %}
+                <option value="{{ tech }}">{{ tech }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultados para {{ resultado.tecnologia }}</h2>
+
+        <ul>
+            {% for sector, valor in resultado.impactos.items() %}
+                <li>{{ sector }}: {{ valor }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Impacto total: {{ resultado.total }}</h3>
+        <h3>Proyección a 5 años: {{ resultado.futuro_5 }}</h3>
+        <h3>Proyección a 10 años: {{ resultado.futuro_10 }}</h3>
+        <h3>Conclusión: {{ resultado.conclusion }}</h3>
+    {% endif %}
+
+</body>
+</html>
